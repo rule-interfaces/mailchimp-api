@@ -1,0 +1,454 @@
+{
+  "namespace": "Mailchimp",
+  "root": "/3.0",
+  "corrections": {
+    "servers": [
+      {
+        "url": "https://{dc}.api.mailchimp.com",
+        "x-name": "origin",
+        "variables": {
+          "dc": {
+            "default": ""
+          }
+        }
+      }
+    ],
+    "paths": {
+      "/3.0/account-exports": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/activity-feed/chimp-chatter": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/segments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/segments/{segment_id}/snapshots/{snapshot_id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/authorized-apps": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/automations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/automations/{workflow_id}/emails": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/automations/{workflow_id}/emails/{workflow_email_id}/queue": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/automations/{workflow_id}/removed-subscribers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/batch-webhooks": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/batches": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/campaigns": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/campaigns/{campaign_id}/feedback": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/connected-sites": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/conversations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/conversations/{conversation_id}/messages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/orders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/carts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/carts/{cart_id}/lines": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/customers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/orders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/orders/{order_id}/lines": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/products": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/products/{product_id}/images": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/products/{product_id}/variants": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/promo-rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/ecommerce/stores/{store_id}/promo-rules/{promo_rule_id}/promo-codes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/facebook-ads": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/file-manager/files": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/file-manager/folders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/file-manager/folders/{folder_id}/files": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/landing-pages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/abuse-reports": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/activity": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/clients": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/growth-history": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/interest-categories": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/interest-categories/{interest_category_id}/interests": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/locations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members/{subscriber_hash}/activity": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members/{subscriber_hash}/events": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members/{subscriber_hash}/goals": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members/{subscriber_hash}/notes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members/{subscriber_hash}/tags": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/merge-fields": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/segments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/segments/{segment_id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/signup-forms": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/tag-search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/webhooks": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/facebook-ads": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/facebook-ads/{outreach_id}/ecommerce-product-activity": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/landing-pages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/surveys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/surveys/{survey_id}/questions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/surveys/{survey_id}/questions/{question_id}/answers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reporting/surveys/{survey_id}/responses": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/abuse-reports": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/advice": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/click-details": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/click-details/{link_id}/members": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/domain-performance": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/ecommerce-product-activity": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/eepurl": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/email-activity": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/locations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/open-details": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/sent-to": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/sub-reports": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/reports/{campaign_id}/unsubscribed": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/search-campaigns": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/sms-campaigns": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/template-folders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/templates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/verified-domains": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/audiences/{audience_id}/contacts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/3.0/lists/{list_id}/members/{subscriber_hash}/activity-feed": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    }
+  },
+  "operations": {
+    "POST /3.0/lists/{list_id}": "batchMembers",
+    "POST /3.0/lists/{list_id}/segments/{segment_id}": "batchMembers",
+    "PATCH /3.0/lists/{list_id}/segments/{segment_id}": "update",
+    "PUT /3.0/lists/{list_id}/members/{subscriber_hash}": "upsert",
+    "PUT /3.0/ecommerce/stores/{store_id}/customers/{customer_id}": "upsert",
+    "PUT /3.0/ecommerce/stores/{store_id}/products/{product_id}/variants/{variant_id}": "upsert",
+    "PUT /3.0/ecommerce/stores/{store_id}/products/{product_id}": "upsert"
+  },
+  "steps": {
+    "/3.0/lists/{list_id}/members/{subscriber_hash}": "member",
+    "/3.0/lists/{list_id}/segments/{segment_id}/members/{subscriber_hash}": "member",
+    "/3.0/campaigns/{campaign_id}": "campaign",
+    "/3.0/reports/{campaign_id}": "report",
+    "/3.0/campaign-folders/{folder_id}": "campaignFolder",
+    "/3.0/template-folders/{folder_id}": "templateFolder",
+    "/3.0/lists/{list_id}/merge-fields/{merge_id}": "mergeField",
+    "/3.0/lists/{list_id}/abuse-reports/{report_id}": "abuseReport",
+    "/3.0/reports/{campaign_id}/abuse-reports/{report_id}": "abuseReport",
+    "/3.0/automations/{workflow_id}/emails/{workflow_email_id}": "email",
+    "/3.0/automations/{workflow_id}/emails/{workflow_email_id}/queue/{subscriber_hash}": "subscriber",
+    "/3.0/automations/{workflow_id}/removed-subscribers/{subscriber_hash}": "subscriber",
+    "/3.0/reports/{campaign_id}/click-details/{link_id}/members/{subscriber_hash}": "member",
+    "/3.0/authorized-apps/{app_id}": "authorizedApp",
+    "/3.0/account-exports/{export_id}": "accountExport",
+    "/3.0/landing-pages/{page_id}": "landingPage",
+    "/3.0/facebook-ads/{outreach_id}": "facebookAd",
+    "/3.0/reporting/facebook-ads/{outreach_id}": "facebookAd",
+    "/3.0/reporting/landing-pages/{outreach_id}": "landingPage"
+  }
+}
