@@ -39,6 +39,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/email", branch: "main", traits: ["Form", "JSON"]),
+        .package(url: "https://github.com/rule-codes/mailchimp-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
@@ -49,6 +50,7 @@ let package = Package(
         .target(
             name: "Mailchimp Types 1",
             dependencies: [
+                .product(name: "Mailchimp Publications", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),

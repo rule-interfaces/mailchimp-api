@@ -1,5 +1,6 @@
 public import Form
 public import Mailchimp_Contracts_2
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path.FileManager {

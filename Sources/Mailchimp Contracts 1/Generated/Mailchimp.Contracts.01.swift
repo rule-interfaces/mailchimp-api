@@ -13,6 +13,7 @@ public import Interface
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension MailchimpContracts1 {

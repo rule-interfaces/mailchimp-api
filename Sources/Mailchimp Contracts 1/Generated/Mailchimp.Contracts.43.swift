@@ -2,6 +2,7 @@ public import HTTP
 public import HTTP_Router_Interface
 import IETF_RFC_9110
 public import Interface
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension MailchimpContracts1.ConnectedSites.Actions {

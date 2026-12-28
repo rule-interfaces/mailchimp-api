@@ -13,6 +13,7 @@ public import Interface
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types
 public import Mailchimp_Types_1
 
@@ -409,7 +410,7 @@ extension MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.EndsAt 
                 if json.isString && [.string(""), .string("0000-00-00"), .string("0000-00-00 00:00:00")].contains(json) {
                     return .choice(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.EndsAt.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.EndsAt.`Any`.coder.parse(json: json)) }
+                if json.isString { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.EndsAt.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -525,7 +526,7 @@ extension MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.StartsA
                 if json.isString && [.string(""), .string("0000-00-00"), .string("0000-00-00 00:00:00")].contains(json) {
                     return .choice(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.StartsAt.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.StartsAt.`Any`.coder.parse(json: json)) }
+                if json.isString { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Create.StartsAt.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -745,7 +746,7 @@ extension MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.EndsAt 
                 if json.isString && [.string(""), .string("0000-00-00"), .string("0000-00-00 00:00:00")].contains(json) {
                     return .choice(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.EndsAt.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.EndsAt.`Any`.coder.parse(json: json)) }
+                if json.isString { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.EndsAt.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -861,7 +862,7 @@ extension MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.StartsA
                 if json.isString && [.string(""), .string("0000-00-00"), .string("0000-00-00 00:00:00")].contains(json) {
                     return .choice(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.StartsAt.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.StartsAt.`Any`.coder.parse(json: json)) }
+                if json.isString { return .any(try MailchimpContracts2.Ecommerce.Stores.PromoRules.Request.Update.StartsAt.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

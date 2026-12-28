@@ -1,5 +1,6 @@
 {
   "namespace": "Mailchimp",
+  "outer": "Mailchimp Publications",
   "root": "/3.0",
   "corrections": {
     "servers": [

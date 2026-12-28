@@ -16,6 +16,7 @@ public import JSON
 import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_3986
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types
 public import Mailchimp_Types_1
 
@@ -162,6 +163,7 @@ extension MailchimpContracts1.Campaigns.Request {
         public var tracking: Mailchimp.CampaignTrackingOptions?
         public var variateSettings: MailchimpContracts1.Campaigns.Request.Create.VariateSettings?
 
+        @inline(never)
         public init(
             type: MailchimpContracts1.Campaigns.Request.Create.TypeValue,
             contentType: MailchimpContracts1.Campaigns.Request.Create.ContentType? = nil,
@@ -211,6 +213,7 @@ extension MailchimpContracts1.Campaigns.Request {
         public var tracking: Mailchimp.CampaignTrackingOptions?
         public var variateSettings: MailchimpContracts1.Campaigns.Request.Update.VariateSettings?
 
+        @inline(never)
         public init(
             recipients: MailchimpContracts1.Campaigns.Request.Update.Recipients? = nil,
             rssOpts: MailchimpContracts1.Campaigns.Request.Update.RssOpts? = nil,

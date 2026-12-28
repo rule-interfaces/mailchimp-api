@@ -4,6 +4,7 @@ public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import Mailchimp_Publications
 
 extension Mailchimp {
     @Coded(keys: .snake, nulls: .omitted)
@@ -31,6 +32,7 @@ extension Mailchimp {
         public var webId: Int64?
         public var workflowId: String?
 
+        @inline(never)
         public init(
             links: [Mailchimp.AutomationWorkflowEmail.Links]? = nil,
             archiveUrl: String? = nil,

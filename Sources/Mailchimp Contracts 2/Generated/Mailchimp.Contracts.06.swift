@@ -9,6 +9,7 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types
 public import Mailchimp_Types_1
 
@@ -152,6 +153,7 @@ extension MailchimpContracts2.Ecommerce.Stores.Orders.Request {
         public var trackingUrl: String?
         public var updatedAtForeign: String?
 
+        @inline(never)
         public init(
             currencyCode: String,
             customer: Mailchimp.EcommerceStoresCartsPost,
@@ -250,6 +252,7 @@ extension MailchimpContracts2.Ecommerce.Stores.Orders.Request {
         public var trackingUrl: String?
         public var updatedAtForeign: String?
 
+        @inline(never)
         public init(
             billingAddress: MailchimpContracts2.Ecommerce.Stores.Orders.Request.Update.BillingAddress? = nil,
             campaignId: String? = nil,

@@ -1,6 +1,7 @@
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+public import Mailchimp_Publications
 
 extension Mailchimp {
     @Coded(keys: .snake, nulls: .omitted)

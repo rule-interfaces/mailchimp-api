@@ -1,6 +1,7 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Mailchimp_Contracts_1
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path.Segment {

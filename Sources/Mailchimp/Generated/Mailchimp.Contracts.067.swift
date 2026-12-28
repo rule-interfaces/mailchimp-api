@@ -1,5 +1,6 @@
 public import Form
 import Mailchimp_Contracts_3
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path.Reporting.Survey {

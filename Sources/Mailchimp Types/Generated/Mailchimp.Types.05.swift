@@ -6,6 +6,7 @@ public import JSON
 import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_3986
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types_1
 
 extension Mailchimp {
@@ -38,6 +39,7 @@ extension Mailchimp {
         public var variateSettings: Mailchimp.Campaigns.VariateSettings?
         public var webId: Int64?
 
+        @inline(never)
         public init(
             links: [Mailchimp.Campaigns.Links]? = nil,
             abSplitOpts: Mailchimp.ABTestingOptions? = nil,

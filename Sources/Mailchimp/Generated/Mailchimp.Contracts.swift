@@ -1,4 +1,4 @@
-public import Mailchimp_Types_1
+public import Mailchimp_Publications
 
 public enum MailchimpContracts {}
 

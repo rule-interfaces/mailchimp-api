@@ -4,6 +4,7 @@ public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types_1
 
 extension Mailchimp {
@@ -36,6 +37,7 @@ extension Mailchimp {
         @Named("_links")
         public var links: [Mailchimp.ReportingFacebookAd.Links]?
 
+        @inline(never)
         public init(
             canceledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

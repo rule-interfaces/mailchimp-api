@@ -9,6 +9,7 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension MailchimpContracts4 {
@@ -140,6 +141,7 @@ extension MailchimpContracts4.SearchCampaigns.Reply.List {
         public var campaign: Mailchimp.Campaigns?
         public var snippet: String?
 
+        @inline(never)
         public init(campaign: Mailchimp.Campaigns? = nil, snippet: String? = nil) {
             self.campaign = campaign
             self.snippet = snippet

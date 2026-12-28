@@ -18,6 +18,7 @@ public import Mailchimp_Contracts_1
 public import Mailchimp_Contracts_2
 public import Mailchimp_Contracts_3
 public import Mailchimp_Contracts_4
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension MailchimpContracts {

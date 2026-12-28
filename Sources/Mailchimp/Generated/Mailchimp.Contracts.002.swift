@@ -1,4 +1,5 @@
 public import Form
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp {

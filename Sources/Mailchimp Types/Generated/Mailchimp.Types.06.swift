@@ -4,6 +4,7 @@ public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import Mailchimp_Publications
 public import Mailchimp_Types_1
 
 extension Mailchimp {
@@ -38,6 +39,7 @@ extension Mailchimp {
         public var trackingUrl: String?
         public var updatedAtForeign: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             links: [Mailchimp.ECommerceOrder.Links]? = nil,
             billingAddress: Mailchimp.ECommerceOrder.BillingAddress? = nil,

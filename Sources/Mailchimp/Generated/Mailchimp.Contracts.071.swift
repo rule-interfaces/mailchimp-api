@@ -1,5 +1,6 @@
 public import Form
 public import Mailchimp_Contracts_4
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path {

@@ -1,4 +1,4 @@
-public import Mailchimp_Types
+public import Mailchimp_Publications
 
 extension Mailchimp.Path.ConnectedSite {
     public struct Actions: Sendable {

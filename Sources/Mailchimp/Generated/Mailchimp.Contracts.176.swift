@@ -1,5 +1,6 @@
 public import Form
 import Mailchimp_Contracts_4
+public import Mailchimp_Publications
 public import Mailchimp_Types
 public import Mailchimp_Types_1
 

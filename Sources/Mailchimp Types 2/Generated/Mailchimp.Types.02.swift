@@ -6,7 +6,7 @@ public import JSON
 import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_3986
 public import JSON_Macros
-public import Mailchimp_Types_1
+public import Mailchimp_Publications
 
 extension Mailchimp {
     @Coded(keys: .snake, nulls: .omitted)

@@ -4,6 +4,7 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension MailchimpContracts3.Lists.Surveys.Actions {

@@ -3,6 +3,7 @@ public import Form
 import Form_IETF_RFC_3339
 public import IETF_RFC_3339
 public import Mailchimp_Contracts_3
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path.List.Member {

@@ -4,7 +4,7 @@ public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
-public import Mailchimp_Types_1
+public import Mailchimp_Publications
 
 extension Mailchimp {
     @Coded(keys: .snake, nulls: .omitted)
@@ -33,6 +33,7 @@ extension Mailchimp {
         public var visibility: Mailchimp.SubscriberList.Visibility?
         public var webId: Int64?
 
+        @inline(never)
         public init(
             links: [Mailchimp.SubscriberList.Links]? = nil,
             beamerAddress: String? = nil,

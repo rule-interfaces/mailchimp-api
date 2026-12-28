@@ -1,5 +1,6 @@
 public import JSON
 import Mailchimp_Contracts_3
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path.List.Survey.Actions {

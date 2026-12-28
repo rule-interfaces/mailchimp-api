@@ -1,6 +1,7 @@
 public import Coder
 public import IETF_RFC_3339
 import Mailchimp_Contracts_4
+public import Mailchimp_Publications
 public import Mailchimp_Types
 
 extension Mailchimp.Path.SmsCampaign.Actions {

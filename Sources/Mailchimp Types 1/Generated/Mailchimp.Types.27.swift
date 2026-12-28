@@ -4,6 +4,7 @@ public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import Mailchimp_Publications
 
 extension Mailchimp {
     @Coded(keys: .snake, nulls: .omitted)
@@ -37,6 +38,7 @@ extension Mailchimp {
         public var type: String?
         public var unsubscribed: Int64?
 
+        @inline(never)
         public init(
             links: [Mailchimp.CampaignReport.Links]? = nil,
             abSplit: Mailchimp.CampaignReport.AbSplit? = nil,
