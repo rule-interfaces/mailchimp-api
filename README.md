@@ -11,9 +11,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/mailchimp-api", branch: "main")`
-- `.product(name: "Mailchimp", package: "mailchimp-api")`
-- `.product(name: "Mailchimp HTTP Client", package: "mailchimp-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
-- `.product(name: "Mailchimp Test Support", package: "mailchimp-api")`
+- `.product(name: "Mailchimp API", package: "mailchimp-api")`
+- `.product(name: "Mailchimp API HTTP Client", package: "mailchimp-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Mailchimp API Test Support", package: "mailchimp-api")`
 
 Module `Async` here has the same name as the one of vapor/core; to use both, write:
 
@@ -41,9 +41,9 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Products
 
-- `Mailchimp` (library)
-- `Mailchimp HTTP Client` (library)
-- `Mailchimp Test Support` (library)
+- `Mailchimp API` (library)
+- `Mailchimp API HTTP Client` (library)
+- `Mailchimp API Test Support` (library)
 
 ## Traits
 

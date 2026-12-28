@@ -1,0 +1,192 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import HTTP
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+public import Mailchimp
+public import Mailchimp_API_Types
+public import Mailchimp_API_Types_2
+
+extension MailchimpContracts2.FileManager.Folders {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Files: Files.Interface, Sendable {
+        public protocol Interface {
+            func list(
+                folderId: String,
+                _ query: MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery
+            ) async throws(Mailchimp.Failure) -> MailchimpContracts2.FileManager.Folders.Files.Reply.List
+        }
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files: HTTP.Interface {}
+
+extension MailchimpContracts2.FileManager.Folders.Files.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "3.0/file-manager/folders"
+        \.folderId
+        "files"
+        HTTP.Query.form(MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.self)
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files {
+    public enum Request {}
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: Mailchimp.Joined<String>?
+        public var excludeFields: Mailchimp.Joined<String>?
+        public var count: Int64?
+        public var offset: Int64?
+        public var type: String?
+        public var createdBy: String?
+        public var beforeCreatedAt: String?
+        public var sinceCreatedAt: String?
+        public var sortField: MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.SortField?
+        public var sortDir: MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.SortDir?
+
+        public init(
+            fields: Mailchimp.Joined<String>? = nil,
+            excludeFields: Mailchimp.Joined<String>? = nil,
+            count: Int64? = nil,
+            offset: Int64? = nil,
+            type: String? = nil,
+            createdBy: String? = nil,
+            beforeCreatedAt: String? = nil,
+            sinceCreatedAt: String? = nil,
+            sortField: MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.SortField? = nil,
+            sortDir: MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.SortDir? = nil
+        ) {
+            self.fields = fields
+            self.excludeFields = excludeFields
+            self.count = count
+            self.offset = offset
+            self.type = type
+            self.createdBy = createdBy
+            self.beforeCreatedAt = beforeCreatedAt
+            self.sinceCreatedAt = sinceCreatedAt
+            self.sortField = sortField
+            self.sortDir = sortDir
+        }
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files {
+    public enum Reply {}
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct List: Hashable, Sendable, JSON.Coded {
+        @Named("_links")
+        public var links: [MailchimpContracts2.FileManager.Folders.Files.Reply.List.Links]?
+        public var files: [Mailchimp.GalleryFile]?
+        public var totalFileSize: Double?
+        public var totalItems: Int64?
+
+        public init(links: [MailchimpContracts2.FileManager.Folders.Files.Reply.List.Links]? = nil, files: [Mailchimp.GalleryFile]? = nil, totalFileSize: Double? = nil, totalItems: Int64? = nil) {
+            self.links = links
+            self.files = files
+            self.totalFileSize = totalFileSize
+            self.totalItems = totalItems
+        }
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.SortField {
+    public var description: String { rawValue }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery.SortDir {
+    public var description: String { rawValue }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery {
+    public enum SortField: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case addedDate = "added_date"
+        case name
+        case size
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Request.ListQuery {
+    public enum SortDir: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case asc = "ASC"
+        case desc = "DESC"
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Reply.List.Links.Method {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "GET": .get
+            case "POST": .post
+            case "PUT": .put
+            case "PATCH": .patch
+            case "DELETE": .delete
+            case "OPTIONS": .options
+            case "HEAD": .head
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .get: "GET"
+        case .post: "POST"
+        case .put: "PUT"
+        case .patch: "PATCH"
+        case .delete: "DELETE"
+        case .options: "OPTIONS"
+        case .head: "HEAD"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Reply.List.Links {
+    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case get
+        case post
+        case put
+        case patch
+        case delete
+        case options
+        case head
+        case other(String)
+    }
+}
+
+extension MailchimpContracts2.FileManager.Folders.Files.Reply.List {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var href: String?
+        public var method: MailchimpContracts2.FileManager.Folders.Files.Reply.List.Links.Method?
+        public var rel: String?
+        public var schema: String?
+        @Named("targetSchema")
+        public var targetSchema: String?
+
+        public init(href: String? = nil, method: MailchimpContracts2.FileManager.Folders.Files.Reply.List.Links.Method? = nil, rel: String? = nil, schema: String? = nil, targetSchema: String? = nil) {
+            self.href = href
+            self.method = method
+            self.rel = rel
+            self.schema = schema
+            self.targetSchema = targetSchema
+        }
+    }
+}

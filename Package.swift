@@ -12,13 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Mailchimp", targets: ["Mailchimp"]),
-        .library(name: "Mailchimp HTTP Client", targets: ["Mailchimp HTTP Client"]),
-        .library(name: "Mailchimp Test Support", targets: ["Mailchimp Test Support"]),
+        .library(name: "Mailchimp API", targets: ["Mailchimp API"]),
+        .library(name: "Mailchimp API HTTP Client", targets: ["Mailchimp API HTTP Client"]),
+        .library(name: "Mailchimp API Test Support", targets: ["Mailchimp API Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Mailchimp HTTP Client: the data center's origin and the key over http-client"),
-        .trait(name: "Generator", description: "Mailchimp Generator: writes the Generated folders from the pinned description"),
+        .trait(name: "HTTPClient", description: "Mailchimp API HTTP Client: the data center's origin and the key over http-client"),
+        .trait(name: "Generator", description: "Mailchimp API Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -48,9 +48,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Mailchimp Types 1",
+            name: "Mailchimp API Types 1",
             dependencies: [
-                .product(name: "Mailchimp Publications", package: "mailchimp-publications"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -61,9 +61,10 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Types 2",
+            name: "Mailchimp API Types 2",
             dependencies: [
-                .target(name: "Mailchimp Types 1"),
+                .target(name: "Mailchimp API Types 1"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
@@ -75,10 +76,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Types",
+            name: "Mailchimp API Types",
             dependencies: [
-                .target(name: "Mailchimp Types 1"),
-                .target(name: "Mailchimp Types 2"),
+                .target(name: "Mailchimp API Types 1"),
+                .target(name: "Mailchimp API Types 2"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -95,10 +97,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Contracts 1",
+            name: "Mailchimp API Contracts 1",
             dependencies: [
-                .target(name: "Mailchimp Types"),
-                .target(name: "Mailchimp Types 1"),
+                .target(name: "Mailchimp API Types"),
+                .target(name: "Mailchimp API Types 1"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -125,11 +128,12 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Contracts 2",
+            name: "Mailchimp API Contracts 2",
             dependencies: [
-                .target(name: "Mailchimp Types"),
-                .target(name: "Mailchimp Types 1"),
-                .target(name: "Mailchimp Types 2"),
+                .target(name: "Mailchimp API Types"),
+                .target(name: "Mailchimp API Types 1"),
+                .target(name: "Mailchimp API Types 2"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -148,10 +152,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Contracts 3",
+            name: "Mailchimp API Contracts 3",
             dependencies: [
-                .target(name: "Mailchimp Types"),
-                .target(name: "Mailchimp Types 2"),
+                .target(name: "Mailchimp API Types"),
+                .target(name: "Mailchimp API Types 2"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -173,11 +178,12 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Contracts 4",
+            name: "Mailchimp API Contracts 4",
             dependencies: [
-                .target(name: "Mailchimp Types"),
-                .target(name: "Mailchimp Types 1"),
-                .target(name: "Mailchimp Types 2"),
+                .target(name: "Mailchimp API Types"),
+                .target(name: "Mailchimp API Types 1"),
+                .target(name: "Mailchimp API Types 2"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -196,15 +202,16 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp",
+            name: "Mailchimp API",
             dependencies: [
-                .target(name: "Mailchimp Contracts 1"),
-                .target(name: "Mailchimp Contracts 2"),
-                .target(name: "Mailchimp Contracts 3"),
-                .target(name: "Mailchimp Contracts 4"),
-                .target(name: "Mailchimp Types"),
-                .target(name: "Mailchimp Types 1"),
-                .target(name: "Mailchimp Types 2"),
+                .target(name: "Mailchimp API Contracts 1"),
+                .target(name: "Mailchimp API Contracts 2"),
+                .target(name: "Mailchimp API Contracts 3"),
+                .target(name: "Mailchimp API Contracts 4"),
+                .target(name: "Mailchimp API Types"),
+                .target(name: "Mailchimp API Types 1"),
+                .target(name: "Mailchimp API Types 2"),
+                .product(name: "Mailchimp", package: "mailchimp-publications"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -227,9 +234,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp HTTP Client",
+            name: "Mailchimp API HTTP Client",
             dependencies: [
-                .target(name: "Mailchimp"),
+                .target(name: "Mailchimp API"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750", condition: .when(traits: ["HTTPClient"])),
@@ -239,23 +246,23 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Mailchimp Test Support",
+            name: "Mailchimp API Test Support",
             dependencies: [
-                .target(name: "Mailchimp")
+                .target(name: "Mailchimp API")
             ]
         ),
         .executableTarget(
-            name: "Mailchimp Generator",
+            name: "Mailchimp API Generator",
             dependencies: [
                 .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
-            name: "Mailchimp Tests",
+            name: "Mailchimp API Tests",
             dependencies: [
-                .target(name: "Mailchimp"),
-                .target(name: "Mailchimp HTTP Client"),
-                .target(name: "Mailchimp Test Support"),
+                .target(name: "Mailchimp API"),
+                .target(name: "Mailchimp API HTTP Client"),
+                .target(name: "Mailchimp API Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -265,10 +272,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Mailchimp Test Support Tests",
+            name: "Mailchimp API Test Support Tests",
             dependencies: [
-                .target(name: "Mailchimp"),
-                .target(name: "Mailchimp Test Support"),
+                .target(name: "Mailchimp API"),
+                .target(name: "Mailchimp API Test Support"),
             ]
         ),
     ],

@@ -1,6 +1,8 @@
 {
   "namespace": "Mailchimp",
-  "outer": "Mailchimp Publications",
+  "module": "Mailchimp API",
+  "outer": "Mailchimp",
+  "typesModule": "Mailchimp API Types",
   "root": "/3.0",
   "corrections": {
     "servers": [
