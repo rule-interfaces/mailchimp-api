@@ -1,0 +1,1 @@
+`Tests/Fixtures/openapi.json` is Mailchimp's own description, Copyright © 2026 Intuit Inc., under the Apache License 2.0. It keeps that licence, and its `LICENSE` and `NOTICE` stand beside it. Our AGPL and commercial licence cover only what we add. This package is independent of Mailchimp.
