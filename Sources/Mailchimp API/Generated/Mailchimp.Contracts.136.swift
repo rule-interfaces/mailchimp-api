@@ -24,10 +24,17 @@ extension Mailchimp.Path.List {
     }
 
     public func batchMembers(
-        _ query: MailchimpContracts3.Lists.Request.BatchMembersQuery,
-        _ request: MailchimpContracts3.Lists.Request.BatchMembers
+        members: [MailchimpContracts3.Lists.Request.BatchMembers.Members],
+        skipMergeValidation: Bool? = nil,
+        skipDuplicateCheck: Bool? = nil,
+        syncTags: Bool? = nil,
+        updateExisting: Bool? = nil
     ) async throws(Mailchimp.Failure) -> MailchimpContracts3.Lists.Reply.BatchMembers {
-        try await self.contract.lists.batchMembers(listId: self.listId, query, request)
+        try await self.contract.lists.batchMembers(
+            listId: self.listId,
+            MailchimpContracts3.Lists.Request.BatchMembersQuery(skipMergeValidation: skipMergeValidation, skipDuplicateCheck: skipDuplicateCheck),
+            MailchimpContracts3.Lists.Request.BatchMembers(members: members, syncTags: syncTags, updateExisting: updateExisting)
+        )
     }
 
     public func update(

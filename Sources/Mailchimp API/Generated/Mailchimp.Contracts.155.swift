@@ -26,17 +26,83 @@ extension Mailchimp.Path.List.Member {
     }
 
     public func upsert(
-        _ query: MailchimpContracts3.Lists.Members.Request.UpsertQuery,
-        _ request: MailchimpContracts3.Lists.Members.Request.Upsert
+        emailAddress: String,
+        skipMergeValidation: Bool? = nil,
+        emailType: String? = nil,
+        interests: [String: Bool]? = nil,
+        ipOpt: String? = nil,
+        ipSignup: String? = nil,
+        language: String? = nil,
+        location: MailchimpContracts3.Lists.Members.Request.Upsert.Location? = nil,
+        marketingPermissions: [MailchimpContracts3.Lists.Members.Request.Upsert.MarketingPermissions]? = nil,
+        mergeFields: [String: MailchimpContracts3.Lists.Members.Request.Upsert.MergeFields]? = nil,
+        status: MailchimpContracts3.Lists.Members.Request.Upsert.Status? = nil,
+        statusIfNew: MailchimpContracts3.Lists.Members.Request.Upsert.StatusIfNew? = nil,
+        tags: [String]? = nil,
+        timestampOpt: MailchimpContracts3.Lists.Members.Request.Upsert.TimestampOpt? = nil,
+        timestampSignup: MailchimpContracts3.Lists.Members.Request.Upsert.TimestampSignup? = nil,
+        vip: Bool? = nil
     ) async throws(Mailchimp.Failure) -> Mailchimp.ListMembers {
-        try await self.contract.lists.members.upsert(listId: self.listId, subscriberHash: self.subscriberHash, query, request)
+        try await self.contract.lists.members.upsert(
+            listId: self.listId,
+            subscriberHash: self.subscriberHash,
+            MailchimpContracts3.Lists.Members.Request.UpsertQuery(skipMergeValidation: skipMergeValidation),
+            MailchimpContracts3.Lists.Members.Request.Upsert(
+                emailAddress: emailAddress,
+                emailType: emailType,
+                interests: interests,
+                ipOpt: ipOpt,
+                ipSignup: ipSignup,
+                language: language,
+                location: location,
+                marketingPermissions: marketingPermissions,
+                mergeFields: mergeFields,
+                status: status,
+                statusIfNew: statusIfNew,
+                tags: tags,
+                timestampOpt: timestampOpt,
+                timestampSignup: timestampSignup,
+                vip: vip
+            )
+        )
     }
 
     public func update(
-        _ query: MailchimpContracts3.Lists.Members.Request.UpdateQuery,
-        _ request: MailchimpContracts3.Lists.Members.Request.Update
+        skipMergeValidation: Bool? = nil,
+        emailAddress: String? = nil,
+        emailType: String? = nil,
+        interests: [String: Bool]? = nil,
+        ipOpt: String? = nil,
+        ipSignup: String? = nil,
+        language: String? = nil,
+        location: MailchimpContracts3.Lists.Members.Request.Update.Location? = nil,
+        marketingPermissions: [MailchimpContracts3.Lists.Members.Request.Update.MarketingPermissions]? = nil,
+        mergeFields: [String: MailchimpContracts3.Lists.Members.Request.Update.MergeFields]? = nil,
+        status: MailchimpContracts3.Lists.Members.Request.Update.Status? = nil,
+        timestampOpt: MailchimpContracts3.Lists.Members.Request.Update.TimestampOpt? = nil,
+        timestampSignup: MailchimpContracts3.Lists.Members.Request.Update.TimestampSignup? = nil,
+        vip: Bool? = nil
     ) async throws(Mailchimp.Failure) -> Mailchimp.ListMembers {
-        try await self.contract.lists.members.update(listId: self.listId, subscriberHash: self.subscriberHash, query, request)
+        try await self.contract.lists.members.update(
+            listId: self.listId,
+            subscriberHash: self.subscriberHash,
+            MailchimpContracts3.Lists.Members.Request.UpdateQuery(skipMergeValidation: skipMergeValidation),
+            MailchimpContracts3.Lists.Members.Request.Update(
+                emailAddress: emailAddress,
+                emailType: emailType,
+                interests: interests,
+                ipOpt: ipOpt,
+                ipSignup: ipSignup,
+                language: language,
+                location: location,
+                marketingPermissions: marketingPermissions,
+                mergeFields: mergeFields,
+                status: status,
+                timestampOpt: timestampOpt,
+                timestampSignup: timestampSignup,
+                vip: vip
+            )
+        )
     }
 
     public func delete() async throws(Mailchimp.Failure) { try await self.contract.lists.members.delete(listId: self.listId, subscriberHash: self.subscriberHash) }

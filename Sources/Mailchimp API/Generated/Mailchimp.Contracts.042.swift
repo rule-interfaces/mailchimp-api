@@ -29,7 +29,11 @@ extension Mailchimp.Path.Ecommerce.Store.Product.Image {
         )
     }
 
-    public func update(id: String? = nil, url: String? = nil, variantIds: [String]? = nil) async throws(Mailchimp.Failure) -> MailchimpContracts2.Ecommerce.Stores.Products.Images.Reply.Update {
+    public func update(
+        id: String? = nil,
+        url: String? = nil,
+        variantIds: [MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Update.VariantIds]? = nil
+    ) async throws(Mailchimp.Failure) -> MailchimpContracts2.Ecommerce.Stores.Products.Images.Reply.Update {
         try await self.contract.ecommerce.stores.products.images.update(
             storeId: self.storeId,
             productId: self.productId,

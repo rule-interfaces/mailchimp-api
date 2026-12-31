@@ -3555,6 +3555,21 @@ extension Mailchimp.ReportingFacebookAd.Recipients {
 
 extension Mailchimp.ReportingFacebookAd.ReportSummary {
     @Coded(keys: .snake, nulls: .omitted)
+    public struct Ecommerce: Hashable, Sendable, JSON.Coded {
+        public var averageOrderRevenue: Double?
+        public var currencyCode: String?
+        public var totalRevenue: Double?
+
+        public init(averageOrderRevenue: Double? = nil, currencyCode: String? = nil, totalRevenue: Double? = nil) {
+            self.averageOrderRevenue = averageOrderRevenue
+            self.currencyCode = currencyCode
+            self.totalRevenue = totalRevenue
+        }
+    }
+}
+
+extension Mailchimp.ReportingFacebookAd.ReportSummary {
+    @Coded(keys: .snake, nulls: .omitted)
     public struct AverageDailyBudget: Hashable, Sendable, JSON.Coded {
         public var amount: Double?
         public var currencyCode: String?
@@ -3588,19 +3603,6 @@ extension Mailchimp.ReportingFacebookAd.ReportSummary {
         public init(amount: Double? = nil, currencyCode: String? = nil) {
             self.amount = amount
             self.currencyCode = currencyCode
-        }
-    }
-}
-
-extension Mailchimp.ReportingFacebookAd.ReportSummary {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Ecommerce: Hashable, Sendable, JSON.Coded {
-        public var currencyCode: String?
-        public var totalRevenue: Double?
-
-        public init(currencyCode: String? = nil, totalRevenue: Double? = nil) {
-            self.currencyCode = currencyCode
-            self.totalRevenue = totalRevenue
         }
     }
 }
@@ -3974,19 +3976,32 @@ extension Mailchimp.ReportingFacebookAd {
 extension Mailchimp.ReportingFacebookAd {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ReportSummary: Hashable, Sendable, JSON.Coded {
-        public var averageDailyBudget: Mailchimp.ReportingFacebookAd.ReportSummary.AverageDailyBudget?
-        public var averageOrderAmount: Mailchimp.ReportingFacebookAd.ReportSummary.AverageOrderAmount?
         public var clickRate: Double?
         public var clicks: Int64?
+        public var conversionRate: Double?
+        public var ecommerce: Mailchimp.ReportingFacebookAd.ReportSummary.Ecommerce?
+        public var engagements: Int64?
+        public var impressions: Int64?
+        public var openRate: Double?
+        public var opens: Int64?
+        public var proxyExcludedOpenRate: Double?
+        public var proxyExcludedOpens: Int64?
+        public var proxyExcludedUniqueOpens: Int64?
+        public var reach: Int64?
+        public var subscriberClicks: Int64?
+        public var subscribes: Int64?
+        public var totalSent: Int64?
+        public var uniqueOpens: Int64?
+        public var uniqueVisits: Int64?
+        public var visits: Int64?
+        public var averageDailyBudget: Mailchimp.ReportingFacebookAd.ReportSummary.AverageDailyBudget?
+        public var averageOrderAmount: Mailchimp.ReportingFacebookAd.ReportSummary.AverageOrderAmount?
         public var comments: Int64?
         public var costPerClick: Mailchimp.ReportingFacebookAd.ReportSummary.CostPerClick?
-        public var ecommerce: Mailchimp.ReportingFacebookAd.ReportSummary.Ecommerce?
         public var extendedAt: Mailchimp.ReportingFacebookAd.ReportSummary.ExtendedAt?
         public var firstTimeBuyers: Int64?
         public var hasExtendedAdDuration: Bool?
-        public var impressions: Int64?
         public var likes: Int64?
-        public var reach: Int64?
         public var returnOnInvestment: Double?
         public var shares: Int64?
         public var totalOrders: Int64?
@@ -3994,38 +4009,64 @@ extension Mailchimp.ReportingFacebookAd {
         public var uniqueClicks: Int64?
 
         public init(
-            averageDailyBudget: Mailchimp.ReportingFacebookAd.ReportSummary.AverageDailyBudget? = nil,
-            averageOrderAmount: Mailchimp.ReportingFacebookAd.ReportSummary.AverageOrderAmount? = nil,
             clickRate: Double? = nil,
             clicks: Int64? = nil,
+            conversionRate: Double? = nil,
+            ecommerce: Mailchimp.ReportingFacebookAd.ReportSummary.Ecommerce? = nil,
+            engagements: Int64? = nil,
+            impressions: Int64? = nil,
+            openRate: Double? = nil,
+            opens: Int64? = nil,
+            proxyExcludedOpenRate: Double? = nil,
+            proxyExcludedOpens: Int64? = nil,
+            proxyExcludedUniqueOpens: Int64? = nil,
+            reach: Int64? = nil,
+            subscriberClicks: Int64? = nil,
+            subscribes: Int64? = nil,
+            totalSent: Int64? = nil,
+            uniqueOpens: Int64? = nil,
+            uniqueVisits: Int64? = nil,
+            visits: Int64? = nil,
+            averageDailyBudget: Mailchimp.ReportingFacebookAd.ReportSummary.AverageDailyBudget? = nil,
+            averageOrderAmount: Mailchimp.ReportingFacebookAd.ReportSummary.AverageOrderAmount? = nil,
             comments: Int64? = nil,
             costPerClick: Mailchimp.ReportingFacebookAd.ReportSummary.CostPerClick? = nil,
-            ecommerce: Mailchimp.ReportingFacebookAd.ReportSummary.Ecommerce? = nil,
             extendedAt: Mailchimp.ReportingFacebookAd.ReportSummary.ExtendedAt? = nil,
             firstTimeBuyers: Int64? = nil,
             hasExtendedAdDuration: Bool? = nil,
-            impressions: Int64? = nil,
             likes: Int64? = nil,
-            reach: Int64? = nil,
             returnOnInvestment: Double? = nil,
             shares: Int64? = nil,
             totalOrders: Int64? = nil,
             totalProductsSold: Int64? = nil,
             uniqueClicks: Int64? = nil
         ) {
-            self.averageDailyBudget = averageDailyBudget
-            self.averageOrderAmount = averageOrderAmount
             self.clickRate = clickRate
             self.clicks = clicks
+            self.conversionRate = conversionRate
+            self.ecommerce = ecommerce
+            self.engagements = engagements
+            self.impressions = impressions
+            self.openRate = openRate
+            self.opens = opens
+            self.proxyExcludedOpenRate = proxyExcludedOpenRate
+            self.proxyExcludedOpens = proxyExcludedOpens
+            self.proxyExcludedUniqueOpens = proxyExcludedUniqueOpens
+            self.reach = reach
+            self.subscriberClicks = subscriberClicks
+            self.subscribes = subscribes
+            self.totalSent = totalSent
+            self.uniqueOpens = uniqueOpens
+            self.uniqueVisits = uniqueVisits
+            self.visits = visits
+            self.averageDailyBudget = averageDailyBudget
+            self.averageOrderAmount = averageOrderAmount
             self.comments = comments
             self.costPerClick = costPerClick
-            self.ecommerce = ecommerce
             self.extendedAt = extendedAt
             self.firstTimeBuyers = firstTimeBuyers
             self.hasExtendedAdDuration = hasExtendedAdDuration
-            self.impressions = impressions
             self.likes = likes
-            self.reach = reach
             self.returnOnInvestment = returnOnInvestment
             self.shares = shares
             self.totalOrders = totalOrders

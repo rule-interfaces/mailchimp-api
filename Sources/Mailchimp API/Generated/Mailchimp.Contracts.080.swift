@@ -1,4 +1,5 @@
 public import Form
+public import JSON
 public import Mailchimp
 public import Mailchimp_API_Contracts_1
 public import Mailchimp_API_Types
@@ -26,10 +27,20 @@ extension Mailchimp.Path.Audience.Contact {
     }
 
     public func update(
-        _ query: MailchimpContracts1.Audiences.Contacts.Request.UpdateQuery,
-        _ request: MailchimpContracts1.Audiences.Contacts.Request.Update
+        mergeFieldValidationMode: MailchimpContracts1.Audiences.Contacts.Request.UpdateQuery.MergeFieldValidationMode? = nil,
+        dataMode: MailchimpContracts1.Audiences.Contacts.Request.UpdateQuery.DataMode? = nil,
+        emailChannel: MailchimpContracts1.Audiences.Contacts.Request.Update.EmailChannel? = nil,
+        language: String? = nil,
+        mergeFields: JSON? = nil,
+        smsChannel: MailchimpContracts1.Audiences.Contacts.Request.Update.SmsChannel? = nil,
+        tags: [MailchimpContracts1.Audiences.Contacts.Request.Update.Tags]? = nil
     ) async throws(Mailchimp.Failure) -> Mailchimp.AudiencesContact {
-        try await self.contract.audiences.contacts.update(audienceId: self.audienceId, contactId: self.contactId, query, request)
+        try await self.contract.audiences.contacts.update(
+            audienceId: self.audienceId,
+            contactId: self.contactId,
+            MailchimpContracts1.Audiences.Contacts.Request.UpdateQuery(mergeFieldValidationMode: mergeFieldValidationMode, dataMode: dataMode),
+            MailchimpContracts1.Audiences.Contacts.Request.Update(emailChannel: emailChannel, language: language, mergeFields: mergeFields, smsChannel: smsChannel, tags: tags)
+        )
     }
 
     public func delete() async throws(Mailchimp.Failure) { try await self.contract.audiences.contacts.delete(audienceId: self.audienceId, contactId: self.contactId) }

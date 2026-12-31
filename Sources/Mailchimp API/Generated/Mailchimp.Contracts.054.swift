@@ -28,9 +28,28 @@ extension Mailchimp.Path.LandingPages {
     }
 
     public func create(
-        _ query: MailchimpContracts2.LandingPages.Request.CreateQuery,
-        _ request: MailchimpContracts2.LandingPages.Request.Create
+        useDefaultList: Bool? = nil,
+        description: String? = nil,
+        listId: String? = nil,
+        name: String? = nil,
+        storeId: String? = nil,
+        templateId: Int64? = nil,
+        title: String? = nil,
+        tracking: MailchimpContracts2.LandingPages.Request.Create.Tracking? = nil,
+        type: MailchimpContracts2.LandingPages.Request.Create.TypeValue? = nil
     ) async throws(Mailchimp.Failure) -> Mailchimp.LandingPage {
-        try await self.contract.landingPages.create(query, request)
+        try await self.contract.landingPages.create(
+            MailchimpContracts2.LandingPages.Request.CreateQuery(useDefaultList: useDefaultList),
+            MailchimpContracts2.LandingPages.Request.Create(
+                description: description,
+                listId: listId,
+                name: name,
+                storeId: storeId,
+                templateId: templateId,
+                title: title,
+                tracking: tracking,
+                type: type
+            )
+        )
     }
 }

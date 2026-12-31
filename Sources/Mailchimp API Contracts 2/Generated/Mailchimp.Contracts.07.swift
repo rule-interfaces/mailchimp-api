@@ -138,9 +138,9 @@ extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Request {
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var url: String
-        public var variantIds: [String]?
+        public var variantIds: [MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Create.VariantIds]?
 
-        public init(id: String, url: String, variantIds: [String]? = nil) {
+        public init(id: String, url: String, variantIds: [MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Create.VariantIds]? = nil) {
             self.id = id
             self.url = url
             self.variantIds = variantIds
@@ -166,9 +166,9 @@ extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Request {
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var url: String?
-        public var variantIds: [String]?
+        public var variantIds: [MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Update.VariantIds]?
 
-        public init(id: String? = nil, url: String? = nil, variantIds: [String]? = nil) {
+        public init(id: String? = nil, url: String? = nil, variantIds: [MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Update.VariantIds]? = nil) {
             self.id = id
             self.url = url
             self.variantIds = variantIds
@@ -418,6 +418,33 @@ extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Reply.List {
     }
 }
 
+extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Create.VariantIds {
+    public static var coder: Mailchimp.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Create {
+    public enum VariantIds: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case integer(Int64)
+        case other(JSON)
+    }
+}
+
 extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Reply.Create.Links.Method {
     public init(rawValue: String) {
         self =
@@ -555,6 +582,33 @@ extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Reply.Get {
             self.schema = schema
             self.targetSchema = targetSchema
         }
+    }
+}
+
+extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Update.VariantIds {
+    public static var coder: Mailchimp.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension MailchimpContracts2.Ecommerce.Stores.Products.Images.Request.Update {
+    public enum VariantIds: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case integer(Int64)
+        case other(JSON)
     }
 }
 

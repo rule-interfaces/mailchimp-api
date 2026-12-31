@@ -64,9 +64,41 @@ extension Mailchimp.Path.List.Members {
     }
 
     public func create(
-        _ query: MailchimpContracts3.Lists.Members.Request.CreateQuery,
-        _ request: MailchimpContracts3.Lists.Members.Request.Create
+        emailAddress: String,
+        status: MailchimpContracts3.Lists.Members.Request.Create.Status,
+        skipMergeValidation: Bool? = nil,
+        emailType: String? = nil,
+        interests: [String: Bool]? = nil,
+        ipOpt: String? = nil,
+        ipSignup: String? = nil,
+        language: String? = nil,
+        location: MailchimpContracts3.Lists.Members.Request.Create.Location? = nil,
+        marketingPermissions: [MailchimpContracts3.Lists.Members.Request.Create.MarketingPermissions]? = nil,
+        mergeFields: [String: MailchimpContracts3.Lists.Members.Request.Create.MergeFields]? = nil,
+        tags: [String]? = nil,
+        timestampOpt: MailchimpContracts3.Lists.Members.Request.Create.TimestampOpt? = nil,
+        timestampSignup: MailchimpContracts3.Lists.Members.Request.Create.TimestampSignup? = nil,
+        vip: Bool? = nil
     ) async throws(Mailchimp.Failure) -> Mailchimp.ListMembers {
-        try await self.contract.lists.members.create(listId: self.listId, query, request)
+        try await self.contract.lists.members.create(
+            listId: self.listId,
+            MailchimpContracts3.Lists.Members.Request.CreateQuery(skipMergeValidation: skipMergeValidation),
+            MailchimpContracts3.Lists.Members.Request.Create(
+                emailAddress: emailAddress,
+                status: status,
+                emailType: emailType,
+                interests: interests,
+                ipOpt: ipOpt,
+                ipSignup: ipSignup,
+                language: language,
+                location: location,
+                marketingPermissions: marketingPermissions,
+                mergeFields: mergeFields,
+                tags: tags,
+                timestampOpt: timestampOpt,
+                timestampSignup: timestampSignup,
+                vip: vip
+            )
+        )
     }
 }

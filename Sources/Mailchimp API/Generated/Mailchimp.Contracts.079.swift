@@ -2,6 +2,7 @@ public import Coder
 public import Form
 import Form_IETF_RFC_3339
 public import IETF_RFC_3339
+public import JSON
 public import Mailchimp
 public import Mailchimp_API_Contracts_1
 public import Mailchimp_API_Types
@@ -49,9 +50,26 @@ extension Mailchimp.Path.Audience.Contacts {
     }
 
     public func create(
-        _ query: MailchimpContracts1.Audiences.Contacts.Request.CreateQuery,
-        _ request: MailchimpContracts1.Audiences.Contacts.Request.Create
+        mergeFieldValidationMode: MailchimpContracts1.Audiences.Contacts.Request.CreateQuery.MergeFieldValidationMode? = nil,
+        dataMode: MailchimpContracts1.Audiences.Contacts.Request.CreateQuery.DataMode? = nil,
+        emailChannel: MailchimpContracts1.Audiences.Contacts.Request.Create.EmailChannel? = nil,
+        language: String? = nil,
+        mergeFields: JSON? = nil,
+        smsChannel: MailchimpContracts1.Audiences.Contacts.Request.Create.SmsChannel? = nil,
+        tags: [MailchimpContracts1.Audiences.Contacts.Request.Create.Tags]? = nil,
+        updateExisting: Bool? = nil
     ) async throws(Mailchimp.Failure) -> Mailchimp.AudiencesContact {
-        try await self.contract.audiences.contacts.create(audienceId: self.audienceId, query, request)
+        try await self.contract.audiences.contacts.create(
+            audienceId: self.audienceId,
+            MailchimpContracts1.Audiences.Contacts.Request.CreateQuery(mergeFieldValidationMode: mergeFieldValidationMode, dataMode: dataMode),
+            MailchimpContracts1.Audiences.Contacts.Request.Create(
+                emailChannel: emailChannel,
+                language: language,
+                mergeFields: mergeFields,
+                smsChannel: smsChannel,
+                tags: tags,
+                updateExisting: updateExisting
+            )
+        )
     }
 }

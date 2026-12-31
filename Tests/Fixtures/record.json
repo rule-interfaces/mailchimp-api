@@ -1927,6 +1927,14 @@
       "POST": "post",
       "PUT": "put"
     },
+    "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.Create.VariantIds": {
+      "integer": "integer",
+      "string": "text"
+    },
+    "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.Update.VariantIds": {
+      "integer": "integer",
+      "string": "text"
+    },
     "Mailchimp.API.Ecommerce.Stores.Products.Reply.List.Links.Method": {
       "DELETE": "delete",
       "GET": "get",
@@ -1937,6 +1945,10 @@
       "PUT": "put"
     },
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Id": {
+      "integer": "integer",
+      "string": "text"
+    },
+    "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Images.VariantIds": {
       "integer": "integer",
       "string": "text"
     },
@@ -1952,11 +1964,19 @@
       "integer": "integer",
       "string": "text"
     },
+    "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Images.VariantIds": {
+      "integer": "integer",
+      "string": "text"
+    },
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Variants.Price": {
       "number": "number",
       "string": "text"
     },
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Id": {
+      "integer": "integer",
+      "string": "text"
+    },
+    "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Images.VariantIds": {
       "integer": "integer",
       "string": "text"
     },
@@ -6433,6 +6453,10 @@
       "integer": "integer",
       "string": "text"
     },
+    "Mailchimp.EcommerceStoresOrdersPost.Images.VariantIds": {
+      "integer": "integer",
+      "string": "text"
+    },
     "Mailchimp.EcommerceStoresOrdersPost.Variants.Id": {
       "integer": "integer",
       "string": "text"
@@ -8821,15 +8845,18 @@
     "Mailchimp.API.Ecommerce.Stores.Products.Images.Reply.Update.Links",
     "Mailchimp.API.Ecommerce.Stores.Products.Images.Reply.Update.Links.Method",
     "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.Create",
+    "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.Create.VariantIds",
     "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.GetQuery",
     "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.ListQuery",
     "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.Update",
+    "Mailchimp.API.Ecommerce.Stores.Products.Images.Request.Update.VariantIds",
     "Mailchimp.API.Ecommerce.Stores.Products.Reply.List",
     "Mailchimp.API.Ecommerce.Stores.Products.Reply.List.Links",
     "Mailchimp.API.Ecommerce.Stores.Products.Reply.List.Links.Method",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Id",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Images",
+    "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Images.VariantIds",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Variants",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Variants.Id",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Create.Variants.Price",
@@ -8838,11 +8865,13 @@
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Update",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Id",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Images",
+    "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Images.VariantIds",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Variants",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Update.Variants.Price",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Id",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Images",
+    "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Images.VariantIds",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Variants",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Variants.Id",
     "Mailchimp.API.Ecommerce.Stores.Products.Request.Upsert.Variants.Price",
@@ -10381,6 +10410,7 @@
     "Mailchimp.EcommerceStoresCartsPost.Address",
     "Mailchimp.EcommerceStoresOrdersPost.Id",
     "Mailchimp.EcommerceStoresOrdersPost.Images",
+    "Mailchimp.EcommerceStoresOrdersPost.Images.VariantIds",
     "Mailchimp.EcommerceStoresOrdersPost.Variants",
     "Mailchimp.EcommerceStoresOrdersPost.Variants.Id",
     "Mailchimp.EcommerceStoresOrdersPost.Variants.Price",

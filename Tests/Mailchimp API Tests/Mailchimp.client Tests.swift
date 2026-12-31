@@ -23,8 +23,9 @@
             }
             let client = try Mailchimp.client(key: "0123456789abcdef-us6", over: network)
             let member = try await Mailchimp.Path(Mailchimp.API(over: client)).list("57afe96172").member("f4cc1a2b").upsert(
-                .init(skipMergeValidation: true),
-                .init(emailAddress: "ada@example.com", statusIfNew: .subscribed)
+                emailAddress: "ada@example.com",
+                skipMergeValidation: true,
+                statusIfNew: .subscribed
             )
             let request = try #require(asked.withLock { $0.first })
 
