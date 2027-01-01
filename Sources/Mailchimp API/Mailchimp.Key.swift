@@ -1,7 +1,7 @@
 public import Mailchimp_API_Types_1
 
 extension Mailchimp {
-    @frozen public struct Key: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Key: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
