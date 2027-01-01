@@ -40,13 +40,13 @@ extension Mailchimp.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Mailchimp.Failure.Explanation.coder.serialize(Mailchimp.Failure.Explanation(title: title, detail: detail, instance: instance), into: &text)
+            text = try Mailchimp.Failure.Explanation.coder.serialize(Mailchimp.Failure.Explanation(title: title, detail: detail, instance: instance))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
