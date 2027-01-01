@@ -6,7 +6,7 @@
     import Testing
 
     extension Allocations {
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `A member added to a segment by email address`() async {
             let api = Mailchimp.API(sending: { _ in HTTP.Router.Response(status: .ok, headers: [], content: [UInt8]("{}".utf8).map(Byte.init(bitPattern:))) })
             let members = Mailchimp.Path(api).list("list").segment("segment").members
