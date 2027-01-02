@@ -9,7 +9,7 @@
         @Test
         func `A choice read from a stream of JSON`() {
             let alternatives = Mailchimp.Alternatives<Bool>(read: { _ in true }, write: { _ throws(JSON.Error) in try JSON.coder.parse("true") })
-            let bytes: [Byte] = "true".utf8.map(Byte.init(bitPattern:))
+            let bytes: [Byte] = [Byte](utf8: "true")
             Self.record("Mailchimp.Alternatives.parse(_:)", expected: 0) {
                 let span = bytes.span
                 var events = JSON.Span.Stream(span)
